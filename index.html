@@ -21,7 +21,7 @@ button{width:100%;padding:.85rem;border:0;border-radius:8px;background:var(--go)
 <main>
 <h1>Ask about life and health insurance</h1>
 <p>Leave your details and VAANMATHI DURAIRAJ, LIC and Star Health agent, will call you. This is an agent’s page, not an official company website.</p>
-<p>Call directly: <a href="tel:+919943021771" style="color:inherit;font-weight:700">+91 XXXXX XXXXX</a></p>
+<p>Call directly: <a href="tel:+919943021771" style="color:inherit;font-weight:700">+91 9943021771</a></p>
 <form id="f">
 <label>Your name<input name="name" required maxlength="60" autocomplete="name"></label>
 <label>Mobile number<input name="phone" type="tel" required pattern="[6-9][0-9]{9}" title="10-digit mobile number" autocomplete="tel-national"></label>
@@ -45,7 +45,8 @@ f.onsubmit = async e => {
   try {
     const r = await fetch(URL_, {method:"POST", body:new URLSearchParams(new FormData(f))});
     if (!(await r.json()).ok) throw 0;
-    f.reset(); msg.textContent = "Request sent. The agent will call you.";
+        document.querySelector("main").innerHTML = '<div style="text-align:center;padding-top:25vh"><h1>Request sent</h1><p>The agent will call you.</p><p><a href="./" style="color:inherit">Back to the form</a></p></div>';
+    window.scrollTo(0, 0);
   } catch {
     msg.textContent = "Not sent. Check your internet and try again.";
   }
